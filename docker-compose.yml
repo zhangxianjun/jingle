@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  binance-monitor:
+    build: .
+    container_name: binance-monitor
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./logs:/app/logs
+    environment:
+      - PYTHONUNBUFFERED=1
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
